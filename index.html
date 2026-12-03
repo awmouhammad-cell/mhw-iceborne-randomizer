@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Randomizer Monster Hunter World : Iceborne</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Crimson+Pro:wght@400;600&display=swap">
+<style>
+:root{--bg:#171310;--panel:#262019;--panel2:#31291f;--bone:#eadfc2;--dim:#a89a7c;--gold:#c9a24b;--blood:#9a3022;--ice:#6fb0cf;--ok:#6c9a4a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#2a2118 0,var(--bg) 60%) fixed;color:var(--bone);font:19px/1.5 "Crimson Pro",Georgia,serif;min-height:100vh}
+h1,h2,h3,.cin{font-family:Cinzel,Georgia,serif}
+header{text-align:center;padding:28px 16px 8px}
+h1{margin:0;font-size:clamp(26px,5vw,44px);font-weight:800;letter-spacing:.04em;color:var(--gold);text-shadow:0 2px 0 #000,0 0 24px rgba(201,162,75,.35)}
+header p{margin:4px 0 0;color:var(--dim)}
+nav{display:flex;justify-content:center;gap:8px;margin:18px 0}
+nav button{font:500 17px Cinzel,serif;background:var(--panel);color:var(--dim);border:2px solid #4a3d28;padding:9px 26px;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+nav button.on{color:#1a1308;background:var(--gold);border-color:var(--gold)}
+main{max-width:1000px;margin:0 auto;padding:0 14px 50px}
+.tab{display:none}.tab.on{display:block}
+.box{background:var(--panel);border:2px solid #4a3d28;border-radius:3px;box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px #4a3d28;padding:20px 22px;margin-bottom:16px}
+.box h2{margin:0 0 10px;font-size:20px;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.chk{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer}
+label.chk input{margin-top:6px;accent-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 24px}
+input[type=text],input[type=number],select{background:#14100c;color:var(--bone);border:1px solid #5a4a30;padding:7px 10px;font:inherit;border-radius:2px}
+button.act{font:800 17px Cinzel,serif;color:#fff;background:linear-gradient(#b13a2a,var(--blood));border:2px solid #d5a14a;padding:12px 30px;cursor:pointer;border-radius:3px;text-shadow:0 1px 0 #000}
+button.act:hover{filter:brightness(1.15)}
+button.sm{font:500 14px Cinzel,serif;background:#14100c;color:var(--gold);border:1px solid #6a5632;padding:4px 10px;cursor:pointer;border-radius:2px}
+button.sm:hover{background:#2a2218}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel2);border:1px solid #5a4a30;border-left:5px solid var(--gold);padding:12px 16px;position:relative}
+.card .k{color:var(--dim);font-size:16px}
+.card .v{font:800 23px Cinzel,serif;margin:2px 0}
+.card .s{color:var(--ice)}
+.card button{position:absolute;top:10px;right:10px}
+.malus{border-left-color:var(--blood)}
+.malus li{margin:3px 0}
+ul{margin:6px 0;padding-left:20px}
+.hero{border-left-width:8px;background:linear-gradient(90deg,#3a1d17,var(--panel2))}
+.hero .v{font-size:32px;color:#ffd98a}
+#bingo{display:grid;gap:6px;max-width:640px;margin:14px auto}
+#bingo div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:clamp(11px,2.3vw,16px);line-height:1.15;background:var(--panel2);border:2px solid #5a4a30;cursor:pointer;user-select:none;position:relative}
+#bingo div.me{background:#5b4515;border-color:var(--gold);color:#fff}
+#bingo div.op{box-shadow:inset 0 0 0 4px var(--ice)}
+#bingo div.me.op{border-color:var(--ice)}
+#bingo div.free{background:#3a1d17;font-family:Cinzel,serif;cursor:default}
+.score{display:flex;justify-content:center;gap:30px;font:500 20px Cinzel,serif;margin:6px 0}
+.me-c{color:var(--gold)}.op-c{color:var(--ice)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1308;padding:9px 20px;font:500 16px Cinzel,serif;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+.pic{display:block;width:100%;height:120px;object-fit:contain;background:#14100c;border:1px solid #4a3d28;margin:0 0 8px}.hero .pic{height:190px}.arm{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.arm div{font-size:13px;line-height:1.2;text-align:center}.arm .pic{height:64px;margin-bottom:3px}.tier{display:inline-block;font:800 14px Cinzel,serif;padding:1px 10px;margin-left:6px;vertical-align:middle;border:1px solid}.t1{color:#ffb84a}.t2{color:#ff5b45}#live{margin-top:10px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#777;margin-right:6px}.dot.on{background:var(--ok)}.hint{color:var(--dim);font-size:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Randomizer Iceborne</h1>
+  <p>Tire ta chasse au sort : monstre, arme, armure et malus. Ou affronte un autre chasseur au bingo.</p>
+</header>
+<nav><button class="on" data-t="defi">Défi de chasse</button><button data-t="bing">Bingo versus</button></nav>
+<main>
+
+<section id="defi" class="tab on">
+  <div class="box">
+    <h2>Réglages de la quête</h2>
+    <div class="row" style="margin-bottom:10px">
+      <span>Graine</span><input type="text" id="seed" size="14" aria-label="Graine">
+      <button class="sm" id="newseed">Nouvelle</button>
+      <span style="margin-left:14px">Rang d'armure</span>
+      <select id="rank"><option value="all">Tous</option><option value="0">Rang bas (Alpha)</option><option value="1">Rang haut (Beta)</option><option value="2">Rang maître (Gamma)</option></select>
+    </div>
+    <div class="grid2" id="opts"></div>
+    <h2 style="margin-top:14px">Malus de difficulté <span class="hint">(coche ceux qui peuvent tomber)</span></h2>
+    <div class="row" style="margin-bottom:6px">
+      <span>Nombre de malus tirés</span><input type="number" id="nmalus" min="0" max="6" value="2" style="width:70px">
+      <button class="sm" id="allm">Tout cocher</button><button class="sm" id="nonem">Tout décocher</button>
+    </div>
+    <div class="grid2" id="malusList"></div>
+    <p style="text-align:center;margin:18px 0 4px"><button class="act" id="go">Lancer la chasse</button></p>
+  </div>
+  <div id="result"></div>
+</section>
+
+<section id="bing" class="tab">
+  <div class="box">
+    <h2>Duel au bingo</h2>
+    <p class="hint" style="margin-top:0">Les deux chasseurs entrent la même graine : ils obtiennent la même carte. Chacun coche ses objectifs de son côté, puis échange son code de progression pour voir où en est l'autre.</p>
+    <div class="row">
+      <span>Pseudo</span><input type="text" id="pseudo" size="10" value="Chasseur">
+      <span>Graine</span><input type="text" id="bseed" size="14">
+      <button class="sm" id="bnew">Aléatoire</button>
+      <label class="chk" style="padding:0"><input type="checkbox" id="bib" checked><span>Inclure Iceborne</span></label>
+      <button class="act" id="bgo" style="padding:8px 20px">Générer la carte</button>
+    </div>
+  </div>
+  <div class="score"><span class="me-c" id="sme">Toi : 0 ligne</span><span class="op-c" id="sop"></span></div>
+  <div id="bingo"></div>
+  <div class="box">
+    <h2>Progression</h2>
+    <div class="row">
+      <button class="sm" id="cpcode">Copier mon code</button>
+      <input type="text" id="opcode" size="26" placeholder="Colle le code de l'adversaire" aria-label="Code adversaire">
+      <button class="sm" id="loadop">Afficher son jeu</button>
+      <button class="sm" id="reset">Effacer mes coches</button>
+    </div>
+    <div id="live" class="row"><span><span class="dot" id="dot"></span><span id="lst">Hors ligne</span></span>
+      <button class="sm" id="host">Créer une salle</button>
+      <input type="text" id="room" size="8" placeholder="Code salle" aria-label="Code salle"><button class="sm" id="join">Rejoindre</button></div>
+    <p class="hint">En salle, la progression de l'adversaire est en direct (bleu). Sans connexion, le code de progression reste utilisable. Première ligne complète : manche gagnée.</p>
+  </div>
+</section>
+<p class="hint" style="text-align:center;margin-top:24px">Projet de fan non officiel et non commercial. Monster Hunter est une marque de Capcom ; les images des monstres appartiennent à Capcom.</p>
+</main>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+/* ===== Données ===== */
+// [nom officiel (anglais, sert au nom de fichier image), iceborne?, endgame?] : 71 grands monstres
+const MON=[["Great Jagras",0],["Kulu-Ya-Ku",0],["Pukei-Pukei",0],["Barroth",0],["Jyuratodus",0],["Tobi-Kadachi",0],["Anjanath",0],["Rathian",0],["Tzitzi-Ya-Ku",0],["Paolumu",0],["Great Girros",0],["Radobaan",0],["Legiana",0],["Odogaron",0],["Rathalos",0],["Diablos",0],["Kirin",0],["Zorah Magdaros",0,1],["Pink Rathian",0],["Azure Rathalos",0],["Black Diablos",0],["Dodogama",0],["Lavasioth",0],["Uragaan",0],["Bazelgeuse",0],["Nergigante",0],["Teostra",0],["Kushala Daora",0],["Vaal Hazak",0],["Xeno'jiiva",0,1],["Deviljho",0],["Lunastra",0],["Behemoth",0,1],["Kulve Taroth",0],["Leshen",0],["Ancient Leshen",0],
+["Banbaro",1],["Beotodus",1],["Barioth",1],["Frostfang Barioth",1],["Nargacuga",1],["Glavenus",1],["Acidic Glavenus",1],["Tigrex",1],["Brute Tigrex",1],["Brachydios",1],["Raging Brachydios",1,1],["Zinogre",1],["Stygian Zinogre",1,1],["Rajang",1],["Furious Rajang",1,1],["Yian Garuga",1],["Scarred Yian Garuga",1],["Gold Rathian",1],["Silver Rathalos",1],["Savage Deviljho",1],["Coral Pukei-Pukei",1],["Fulgur Anjanath",1],["Ebony Odogaron",1],["Nightshade Paolumu",1],["Viper Tobi-Kadachi",1],["Shrieking Legiana",1],["Seething Bazelgeuse",1],["Blackveil Vaal Hazak",1,1],["Ruiner Nergigante",1,1],["Velkhana",1,1],["Namielle",1,1],["Shara Ishvalda",1,1],["Safi'jiiva",1,1],["Alatreon",1,1],["Fatalis",1,1]];
+const WEAP=["Grande épée","Épée longue","Épée et bouclier","Lames doubles","Marteau","Corne de chasse","Lance","Lancegun","Morpho-hache","Volto-hache","Insectoglaive","Arc","Fusarbalète léger","Fusarbalète lourd"];
+const ELEM=["Brut (sans élément)","Feu","Eau","Foudre","Glace","Dragon","Poison","Paralysie","Sommeil","Explosion"];
+const SETS=["Jagras","Kulu","Pukei","Barroth","Jyura","Kadachi","Anjanath","Rathian","Tzitzi","Paolumu","Girros","Radobaan","Legiana","Odogaron","Rathalos","Diablos","Kirin","Dodogama","Bazelgeuse","Lavasioth","Uragaan","Nergigante","Teostra","Kushala","Vaal Hazak","Xeno'jiiva","Deviljho","Lunastra","Behemoth","Kulve","Leshen","Namielle","Zinogre","Tigrex","Brachydios","Barioth","Nargacuga","Glavenus","Banbaro","Beotodus","Velkhana","Alatreon","Fatalis","Gammoth","Shara","Rajang"];
+const RANKN=["Alpha","Beta","Gamma"];
+const SLOTS=["Casque","Plastron","Gants","Ceinture","Jambières"];
+const SKILLS=["Attaque","Affûtage","Critique œil de lynx","Sprint","Endurance","Biologie","Bonus de gardien","Hyper-artisan","Armure de fer","Exploit de l'esquive","Résistance au feu","Résistance à l'eau","Résistance à la foudre","Résistance à la glace","Résistance au dragon","Coup de grâce","Maître de la blessure","Berserk","Booster de santé","Poids plume","Volonté de combat","Tir critique","Vol de santé","Furie de l'élément","Esprit d'explorateur"];
+const MALUS=[
+["nopot","Aucune potion ni objet de soin",1],["nopalico","Interdit de Palico",1],["nosling","Interdit d'utiliser le lance-grappin (slinger)",0],["nomount","Interdit de chevaucher les monstres",0],["nofood","Pas de repas avant la chasse",1],["nodeco","Aucune décoration",0],["nobomb","Pas de bombes, pièges ni flash",0],["nowire","Pas d'attaques de lien soyeux",0],["onedeath","Une seule mort : la suivante termine la chasse",1],["timer","Chrono : 15 minutes maximum",1],["noaug","Pas d'augmentations d'arme ni de Kinsect",0],["nocamp","Interdit de retourner au camp",0],["lowwep","Arme de rang inférieur ou équivalent au monstre",0],["nolevel","Pas de talisman : slot du talisman vide",0],["hardcore","Les dégâts du monstre sont doublés (mode honneur)",0]];
+const OPTS=[
+["ib","Inclure les monstres Iceborne et leurs variantes",1],["vars","Inclure les monstres de fin de jeu (Fatalis, Alatreon…)",0],["mix","Armure en mix & match (5 sets différents)",1],["elem","Tirer un élément pour l'arme",1],["charm","Tirer un talisman",1],["temp","Monstres aguerris possibles (Tempered)",1],["arch","Monstres super-aguerris possibles (Arch-Tempered)",1]];
+const BINGO=["Vaincre {M} sans mourir","Capturer {M}","Casser la tête de {M}","Casser la queue de {M}","Faire chevaucher {M} deux fois","Étourdir {M}","Faire tomber {M} avec un piège","Terminer la quête de {M} en moins de 10 min","Faire dormir {M}","Paralyser {M}","Faire fuir {M} vers une autre zone","Vaincre {M} avec une arme qui ne te plaît pas","Voir {M} se battre contre un autre monstre","Vaincre {M} sans soins",
+"Mourir une fois (et en rire)","Sauter dans le vide par accident","Se faire voler un objet","Utiliser une bombe flash sur un monstre","Réussir une esquive parfaite","Obtenir un talisman en quête","Cuisiner un repas avec le Palico","Atteindre un point de ressources rare","Réussir une attaque de lien soyeux","Voir passer Kulu-Ya-Ku avec un œuf","Gagner la mêlée d'un coup de grappin","Être avalé ou projeté par un monstre","Faire une quête en solo","Ramasser un fragment de Dragon Ancien","Récolter un œuf de wyverne","Terminer une quête sans casser de parties","Mettre un coup au sol à la sortie du camp","Réussir un enchaînement sans se faire toucher","Attraper un poisson-rare","Écraser un monstre sous une avalanche","Faire un trou dans l'œil d'un monstre","Vaincre un monstre avec la même arme que ton partenaire","Utiliser la totalité des objets du sac","Terminer une quête à 1 point de vie","Enterrer un monstre sous un mur de glace"];
+
+/* ===== Aléa déterministe ===== */
+function H(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}
+function R(seed){let a=H(String(seed));return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const shuffle=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rseed=()=>Math.random().toString(36).slice(2,8).toUpperCase();
+const $=s=>document.querySelector(s);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function emb(t,c){const i=t.split(/[\s-]+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();return "data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#14100c'/><circle cx='50' cy='50' r='38' fill='none' stroke='${c}' stroke-width='4'/><text x='50' y='62' font-size='32' text-anchor='middle' fill='${c}' font-family='Georgia'>${i}</text></svg>`)}
+const img=(k,n,c="#c9a24b",f=n)=>`<img class="pic" alt="${n}" loading="lazy" src="images/${k}/${slug(n)}.png" data-f="${emb(f,c)}" onerror="this.onerror=null;this.src=this.dataset.f">`;
+const monImg=n=>{const k=slug(n);return `<img class="pic" alt="${n}" src="images/${k}.webp" data-s="0" data-f="${emb(n,"#ffd98a")}" onerror="mhFb(this,'${k}')">`};
+function mhFb(i,k){if(i.dataset.s==="0"){i.dataset.s="1";i.src="images/"+k+".png"}else{i.onerror=null;i.src=i.dataset.f}}
+const ELC={"Feu":"#e5622d","Eau":"#4a8fe0","Foudre":"#f3d33c","Glace":"#9fd8f0","Dragon":"#a24be0","Poison":"#9c4fb0","Paralysie":"#e0c24a","Sommeil":"#6ea0c0","Explosion":"#e08a3a"};
+/* ===== Onglets ===== */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.tab").forEach(e=>e.classList.remove("on"));b.classList.add("on");$("#"+b.dataset.t).classList.add("on")});
+
+/* ===== Défi ===== */
+const chk=(id,txt,on)=>`<label class="chk"><input type="checkbox" id="${id}" ${on?"checked":""}><span>${txt}</span></label>`;
+$("#opts").innerHTML=OPTS.map(o=>chk("o_"+o[0],o[1],o[2])).join("");
+$("#malusList").innerHTML=MALUS.map(m=>chk("m_"+m[0],m[1],m[2])).join("");
+$("#seed").value=rseed();
+$("#newseed").onclick=()=>{$("#seed").value=rseed()};
+$("#allm").onclick=()=>MALUS.forEach(m=>$("#m_"+m[0]).checked=true);
+$("#nonem").onclick=()=>MALUS.forEach(m=>$("#m_"+m[0]).checked=false);
+const on=id=>$("#"+id).checked;
+let rerolls={};
+function build(){
+  const seed=$("#seed").value||rseed(), rk=$("#rank").value;
+  const rr=k=>R(seed+"|"+k+"|"+(rerolls[k]||0));
+  // monstres
+  let pool=MON.filter(m=>(on("o_ib")||!m[1])&&(on("o_vars")||!m[2]));
+  if(!pool.length)pool=MON;
+  const mr=rr("mon");const mons=[pick(mr,pool)[0]];
+  const tr=mr();const tier=on("o_arch")&&tr<.12?2:on("o_temp")&&tr<.4?1:0;
+  // arme
+  const w=pick(rr("weap"),WEAP);
+  const el=on("o_elem")?pick(rr("elem"),ELEM):null;
+  // armure
+  const ar=rr("arm");const atier=()=>rk==="all"?Math.floor(ar()*3):+rk;
+  const base=pick(ar,SETS),bt=atier();
+  const armor=SLOTS.map(s=>on("o_mix")?{s,set:pick(ar,SETS),t:atier()}:{s,set:base,t:bt});
+  // talisman
+  const cr=rr("charm");
+  const charm=on("o_charm")?[pick(cr,SKILLS)+" "+(1+Math.floor(cr()*3)),pick(cr,SKILLS)+" "+(1+Math.floor(cr()*2))]:null;
+  // malus
+  const pm=MALUS.filter(m=>on("m_"+m[0]));
+  const mal=shuffle(rr("mal"),pm).slice(0,Math.min(+$("#nmalus").value||0,pm.length));
+  return {seed,mons,tier,w,el,armor,charm,mal};
+}
+function card(k,key,v,s,cls=""){return `<div class="card ${cls}"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:""}${key?`<button class="sm" data-rr="${key}" title="Retirer au sort">Relancer</button>`:""}</div>`}
+function render(){
+  const d=build();
+  const armorTxt=`<div class="arm">${d.armor.map(a=>`<div>${img("armor",a.set,"#a89a7c")}<b>${a.s}</b><br>${a.set} ${RANKN[a.t]}</div>`).join("")}</div>`;
+  const badge=["","<span class='tier t1'>Aguerri</span>","<span class='tier t2'>Super-aguerri</span>"][d.tier];
+  const ec=ELC[(d.el||"").split(" ")[0]]||"#a89a7c";
+  $("#result").innerHTML=`<div class="box"><h2>Ta quête (graine ${d.seed})</h2><div class="cards">`+
+   `<div class="card hero"><div class="k">Monstre à chasser</div>${monImg(d.mons[0])}<div class="v">${d.mons[0]}${badge}</div><button class="sm" data-rr="mon">Relancer</button></div>`+
+   `<div class="card"><div class="k">Arme</div>${img("weapons",d.w)}<div class="v">${d.w}</div>${d.el?`<div class="s" style="color:${ec}">Élément : ${d.el}</div>`:""}<button class="sm" data-rr="weap">Relancer</button></div>`+
+   `<div class="card" style="grid-column:1/-1"><div class="k">Armure</div>${armorTxt}<button class="sm" data-rr="arm">Relancer</button></div>`+
+   (d.charm?`<div class="card"><div class="k">Talisman</div>${img("charms","Talisman","#6fb0cf")}<div class="v">${d.charm[0]}</div><div class="s">+ ${d.charm[1]}</div><button class="sm" data-rr="charm">Relancer</button></div>`:"")+
+   `<div class="card malus"><div class="k">Malus (${d.mal.length})</div>${d.mal.length?"<ul>"+d.mal.map(m=>"<li>"+m[1]+"</li>").join("")+"</ul>":"<div class='s'>Aucun, bonne chasse tranquille.</div>"}<button class="sm" data-rr="mal">Relancer</button></div>`+
+   `</div><p style="text-align:center;margin:16px 0 0"><button class="sm" id="cp">Copier le résumé</button></p></div>`;
+  document.querySelectorAll("[data-rr]").forEach(b=>b.onclick=()=>{rerolls[b.dataset.rr]=(rerolls[b.dataset.rr]||0)+1;render()});
+  $("#cp").onclick=()=>{const t=`Chasse ${d.seed}\nMonstre : ${d.mons[0]}${["", " (aguerri)", " (super-aguerri)"][d.tier]}\nArme : ${d.w}${d.el?" ("+d.el+")":""}\nArmure : ${d.armor.map(a=>a.s+" "+a.set+" "+RANKN[a.t]).join(", ")}${d.charm?"\nTalisman : "+d.charm.join(" + "):""}\nMalus : ${d.mal.map(m=>m[1]).join(" / ")||"aucun"}`;navigator.clipboard.writeText(t).then(()=>toast("Résumé copié"))};
+}
+$("#go").onclick=()=>{rerolls={};render()};
+
+/* ===== Bingo ===== */
+let marks=0,opMarks=null,opName="";
+const N=5,LINES=(()=>{const L=[];for(let i=0;i<N;i++){L.push([...Array(N)].map((_,j)=>i*N+j));L.push([...Array(N)].map((_,j)=>j*N+i))}L.push([...Array(N)].map((_,i)=>i*N+i));L.push([...Array(N)].map((_,i)=>i*N+N-1-i));return L})();
+const count=m=>LINES.filter(l=>l.every(i=>m>>i&1)).length;
+$("#bseed").value=rseed();
+$("#bnew").onclick=()=>{$("#bseed").value=rseed()};
+let cells=[];
+function genBingo(){
+  const seed=$("#bseed").value||rseed();$("#bseed").value=seed;
+  const r=R("bingo|"+seed);
+  const mons=MON.filter(m=>on("bib")||!m[1]).map(m=>m[0]);
+  const used=new Set();
+  cells=shuffle(r,BINGO).slice(0,24).map(t=>t.replace("{M}",()=>{const m=shuffle(r,mons).find(x=>!used.has(x))||pick(r,mons);used.add(m);return m}));
+  cells.splice(12,0,"★ Case libre");
+  marks=1<<12;opMarks=null;drawBingo();
+}
+function drawBingo(){
+  const g=$("#bingo");g.style.gridTemplateColumns=`repeat(${N},1fr)`;
+  g.innerHTML=cells.map((c,i)=>`<div class="${i===12?"free ":""}${marks>>i&1?"me ":""}${opMarks!=null&&opMarks>>i&1?"op":""}" data-i="${i}" ${i===12?"":'role="button" tabindex="0"'}>${c}</div>`).join("");
+  g.querySelectorAll("div").forEach(d=>{const f=()=>{const i=+d.dataset.i;if(i===12)return;marks^=1<<i;drawBingo();sendM()};d.onclick=f;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
+  const a=count(marks);
+  $("#sme").textContent=($("#pseudo").value||"Toi")+" : "+a+(a>1?" lignes":" ligne")+(marks===(1<<25)-1?" · carte pleine !":"");
+  $("#sop").textContent=opMarks!=null?opName+" : "+count(opMarks)+(count(opMarks)>1?" lignes":" ligne")+(opMarks===(1<<25)-1?" · carte pleine !":""):"";
+}
+$("#bgo").onclick=()=>{genBingo();sendSeed()};
+$("#pseudo").oninput=()=>cells.length&&drawBingo();
+$("#reset").onclick=()=>{marks=1<<12;drawBingo();sendM()};
+$("#cpcode").onclick=()=>{const c=($("#pseudo").value||"Chasseur").replace(/[|]/g,"")+"|"+marks.toString(36);navigator.clipboard.writeText(c).then(()=>toast("Code copié"))};
+$("#loadop").onclick=()=>{const p=$("#opcode").value.trim().split("|");const v=parseInt(p[1],36);if(p.length!==2||isNaN(v)){toast("Code invalide");return}opName=p[0];opMarks=v;drawBingo()};
+let peer=null,conn=null;
+const sendM=()=>conn&&conn.open&&conn.send({t:"m",m:marks,name:$("#pseudo").value||"Chasseur"});
+const sendSeed=()=>conn&&conn.open&&conn.send({t:"s",seed:$("#bseed").value,ib:on("bib")});
+function live(ok,txt){$("#dot").classList.toggle("on",ok);$("#lst").textContent=txt}
+function bind(c,host){conn=c;
+  c.on("open",()=>{live(true,"Connecté");if(host)sendSeed();sendM()});
+  c.on("data",d=>{if(d.t==="s"){$("#bseed").value=d.seed;$("#bib").checked=d.ib;genBingo();sendM()}
+    if(d.t==="m"){opName=d.name;opMarks=d.m;drawBingo()}});
+  c.on("close",()=>live(false,"Adversaire déconnecté"));c.on("error",()=>live(false,"Erreur de connexion"))}
+function peerErr(e){live(false,e.type==="peer-unavailable"?"Salle introuvable":"Connexion impossible")}
+$("#host").onclick=()=>{if(typeof Peer==="undefined"){toast("PeerJS indisponible");return}
+  if(peer)peer.destroy();const code=Math.random().toString(36).slice(2,6).toUpperCase();
+  peer=new Peer("mhwbingo-"+code);live(false,"Création…");
+  peer.on("open",()=>{live(false,"Salle "+code+" : en attente");$("#room").value=code});
+  peer.on("connection",c=>bind(c,true));peer.on("error",peerErr)};
+$("#join").onclick=()=>{const code=$("#room").value.trim().toUpperCase();if(!code||typeof Peer==="undefined"){toast("Entre un code de salle");return}
+  if(peer)peer.destroy();peer=new Peer();live(false,"Connexion…");
+  peer.on("open",()=>bind(peer.connect("mhwbingo-"+code),false));peer.on("error",peerErr)};
+genBingo();render();
+</script>
+</body>
+</html>
