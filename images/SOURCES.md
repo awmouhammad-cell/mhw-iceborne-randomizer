@@ -1,3 +1,73 @@
-# Sources des images
+# Image sources (Capcom)
 
-Aucune image téléchargée pour l'instant. Ce fichier est regénéré par `download_images.py` (source : https://monsterhunterwiki.org). Images © Capcom, voir NOTICE.md.
+- Great Jagras: https://monsterhunterwiki.org/wiki/File:MHWI-Great_Jagras_Render.png
+- Kulu-Ya-Ku: https://monsterhunterwiki.org/wiki/File:MHWI-Kulu-Ya-Ku_Render.png
+- Pukei-Pukei: https://monsterhunterwiki.org/wiki/File:MHWI-Pukei-Pukei_Render.png
+- Barroth: https://monsterhunterwiki.org/wiki/File:MHWI-Barroth_Render_001.webp
+- Jyuratodus: https://monsterhunterwiki.org/wiki/File:MHWI-Jyuratodus_Render_001.webp
+- Tobi-Kadachi: https://monsterhunterwiki.org/wiki/File:MHWI-Tobi-Kadachi_Render.png
+- Anjanath: https://monsterhunterwiki.org/wiki/File:MHWI-Anjanath_Render.webp
+- Rathian: https://monsterhunterwiki.org/wiki/File:MHWI-Rathian_Render_001.webp
+- Tzitzi-Ya-Ku: https://monsterhunterwiki.org/wiki/File:MHWI-Tzitzi-Ya-Ku_Render.png
+- Paolumu: https://monsterhunterwiki.org/wiki/File:MHWI-Paolumu_Render.png
+- Great Girros: https://monsterhunterwiki.org/wiki/File:MHWI-Great_Girros_Render.png
+- Radobaan: https://monsterhunterwiki.org/wiki/File:MHWI-Radobaan_Render.png
+- Legiana: https://monsterhunterwiki.org/wiki/File:MHWI-Legiana_Render.png
+- Odogaron: https://monsterhunterwiki.org/wiki/File:MHWI-Odogaron_Render.png
+- Rathalos: https://monsterhunterwiki.org/wiki/File:MHWI-Rathalos_Render.png
+- Diablos: https://monsterhunterwiki.org/wiki/File:MHWI-Diablos_Render.webp
+- Kirin: https://monsterhunterwiki.org/wiki/File:MHWI-Kirin_Render.png
+- Zorah Magdaros: https://monsterhunterwiki.org/wiki/File:MHWI-Zorah_Magdaros_Render.png
+- Pink Rathian: https://monsterhunterwiki.org/wiki/File:MHWI-Pink_Rathian_Render.png
+- Azure Rathalos: https://monsterhunterwiki.org/wiki/File:MHWI-Azure_Rathalos_Render.png
+- Black Diablos: https://monsterhunterwiki.org/wiki/File:MHWI-Black_Diablos_Render.png
+- Dodogama: https://monsterhunterwiki.org/wiki/File:MHWI-Dodogama_Render.png
+- Lavasioth: https://monsterhunterwiki.org/wiki/File:MHWI-Lavasioth_Render.png
+- Uragaan: https://monsterhunterwiki.org/wiki/File:MHWI-Uragaan_Render.png
+- Bazelgeuse: https://monsterhunterwiki.org/wiki/File:MHWI-Bazelgeuse_Render_001.webp
+- Nergigante: https://monsterhunterwiki.org/wiki/File:MHWI-Nergigante_Render.png
+- Teostra: https://monsterhunterwiki.org/wiki/File:MHWI-Teostra_Render.png
+- Kushala Daora: https://monsterhunterwiki.org/wiki/File:MHWI-Kushala_Daora_Render.png
+- Vaal Hazak: https://monsterhunterwiki.org/wiki/File:MHWI-Vaal_Hazak_Render.png
+- Xeno'jiiva: https://monsterhunterwiki.org/wiki/File:MHWI-Xeno%27jiiva_Render.png
+- Deviljho: https://monsterhunterwiki.org/wiki/File:MHWI-Deviljho_Render.png
+- Lunastra: https://monsterhunterwiki.org/wiki/File:MHWI-Lunastra_Render.png
+- Behemoth: https://monsterhunterwiki.org/wiki/File:MHWI-Behemoth_Render_001.webp
+- Kulve Taroth: https://monsterhunterwiki.org/wiki/File:MHWI-Kulve_Taroth_Render.png
+- Leshen: https://monsterhunterwiki.org/wiki/File:MHWI-Leshen_Render.webp
+- Ancient Leshen: https://monsterhunterwiki.org/wiki/File:MHWI-Ancient_Leshen_Render.webp
+- Banbaro: https://monsterhunterwiki.org/wiki/File:MHWI-Banbaro_Render.png
+- Beotodus: https://monsterhunterwiki.org/wiki/File:MHWI-Beotodus_Render.png
+- Barioth: https://monsterhunterwiki.org/wiki/File:MHWI-Barioth_Render_001.webp
+- Frostfang Barioth: https://monsterhunterwiki.org/wiki/File:MHWI-Frostfang_Barioth_Render.png
+- Nargacuga: https://monsterhunterwiki.org/wiki/File:MHWI-Nargacuga_Render.png
+- Glavenus: https://monsterhunterwiki.org/wiki/File:MHWI-Glavenus_Render.png
+- Acidic Glavenus: https://monsterhunterwiki.org/wiki/File:MHWI-Acidic_Glavenus_Render.png
+- Tigrex: https://monsterhunterwiki.org/wiki/File:MHWI-Tigrex_Render.webp
+- Brute Tigrex: https://monsterhunterwiki.org/wiki/File:MHWI-Brute_Tigrex_Render.png
+- Brachydios: https://monsterhunterwiki.org/wiki/File:MHWI-Brachydios_Render.png
+- Raging Brachydios: https://monsterhunterwiki.org/wiki/File:MHWI-Raging_Brachydios_Render.png
+- Zinogre: https://monsterhunterwiki.org/wiki/File:MHWI-Zinogre_Render_001.webp
+- Stygian Zinogre: https://monsterhunterwiki.org/wiki/File:MHWI-Stygian_Zinogre_Render.png
+- Rajang: https://monsterhunterwiki.org/wiki/File:MHWI-Rajang_Render.png
+- Furious Rajang: https://monsterhunterwiki.org/wiki/File:MHWI-Furious_Rajang_Render_001.png
+- Yian Garuga: https://monsterhunterwiki.org/wiki/File:MHWI-Yian_Garuga_Render_001.webp
+- Scarred Yian Garuga: https://monsterhunterwiki.org/wiki/File:MHWI-Scarred_Yian_Garuga_Render.png
+- Gold Rathian: https://monsterhunterwiki.org/wiki/File:MHWI-Gold_Rathian_Render_001.webp
+- Silver Rathalos: https://monsterhunterwiki.org/wiki/File:MHWI-Silver_Rathalos_Render_001.webp
+- Savage Deviljho: https://monsterhunterwiki.org/wiki/File:MHWI-Savage_Deviljho_Render.png
+- Coral Pukei-Pukei: https://monsterhunterwiki.org/wiki/File:MHWI-Coral_Pukei-Pukei_Render.png
+- Fulgur Anjanath: https://monsterhunterwiki.org/wiki/File:MHWI-Fulgur_Anjanath_Render.png
+- Ebony Odogaron: https://monsterhunterwiki.org/wiki/File:MHWI-Ebony_Odogaron_Render.png
+- Nightshade Paolumu: https://monsterhunterwiki.org/wiki/File:MHWI-Nightshade_Paolumu_Render.png
+- Viper Tobi-Kadachi: https://monsterhunterwiki.org/wiki/File:MHWI-Viper_Tobi-Kadachi_Render_001.webp
+- Shrieking Legiana: https://monsterhunterwiki.org/wiki/File:MHWI-Shrieking_Legiana_Render.png
+- Seething Bazelgeuse: https://monsterhunterwiki.org/wiki/File:MHWI-Seething_Bazelgeuse_Render_001.webp
+- Blackveil Vaal Hazak: https://monsterhunterwiki.org/wiki/File:MHWI-Blackveil_Vaal_Hazak_Render.png
+- Ruiner Nergigante: https://monsterhunterwiki.org/wiki/File:MHWI-Ruiner_Nergigante_Render.png
+- Velkhana: https://monsterhunterwiki.org/wiki/File:MHWI-Velkhana_Render.png
+- Namielle: https://monsterhunterwiki.org/wiki/File:MHWI-Namielle_Render.webp
+- Shara Ishvalda: https://monsterhunterwiki.org/wiki/File:MHWI-Shara_Ishvalda_Render_002.png
+- Safi'jiiva: https://monsterhunterwiki.org/wiki/File:MHWI-Safi%27jiiva_Render.png
+- Alatreon: https://monsterhunterwiki.org/wiki/File:MHWI-Alatreon_Render_001.png
+- Fatalis: https://monsterhunterwiki.org/wiki/File:MHWI-Fatalis_Render_001.webp
