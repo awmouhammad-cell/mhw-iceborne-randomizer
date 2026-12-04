@@ -113,3 +113,6 @@ Les icônes d'éléments et les ornements sont des SVG originaux dessinés pour 
 | zones/origin-isle.webp | MHWI-Origin_Isle_Screenshot_001.webp | https://monsterhunterwiki.org/wiki/File:MHWI-Origin_Isle_Screenshot_001.webp |
 | zones/everstream.webp | MHWI-Everstream-Dragonator_Ship_Screenshot_001.webp | https://monsterhunterwiki.org/wiki/File:MHWI-Everstream-Dragonator_Ship_Screenshot_001.webp |
 | zones/seliana-supply-cache.webp | MHWI-Seliana_Supply_Cache_Screenshot_001.webp | https://monsterhunterwiki.org/wiki/File:MHWI-Seliana_Supply_Cache_Screenshot_001.webp |
+
+## Images ajoutées à la main (racine de `images/`)
+Les fichiers `images/<monstre>.webp` placés directement à la racine viennent d'un envoi manuel. Leur origine est décrite dans `_sources.json` (également le Monster Hunter Wiki, © Capcom). Le site utilise les versions du dossier `images/monsters/`.
